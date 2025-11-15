@@ -1,0 +1,69 @@
+<html>
+
+<head>
+<title>HTML and JavaScript</title>
+
+<link rel="stylesheet" href="style.css">
+
+<script>
+var imgArray = new Array(6);
+var index = 0;
+
+function doBack() {
+    if (index > 0) {
+        index--;
+        document.slideshow.src = imgArray[index].src;
+    }
+    return;
+}
+
+function doNext() {
+    if (index < 5) {   
+        index++;
+        document.slideshow.src = imgArray[index].src;
+    }
+    return;
+}
+
+function startup() {
+    imgArray[0] = new Image;
+    imgArray[0].src = "menu1.jpg";
+
+    imgArray[1] = new Image;
+    imgArray[1].src = "menu2.jpg";
+
+    imgArray[2] = new Image;
+    imgArray[2].src = "menu3.jpg";
+
+    imgArray[3] = new Image;
+    imgArray[3].src = "menu4.jpg";
+
+    imgArray[4] = new Image;
+    imgArray[4].src = "menu5.jpg";
+
+    imgArray[5] = new Image;
+    imgArray[5].src = "menu6.jpg";
+
+    return;
+}
+</script>
+
+</head>
+
+<body onLoad="startup()">
+    <div align="center">
+        <h2>My JavaScript Slide Show</h2>
+
+        <p>
+            <img name="slideshow" src="menu1.jpg">
+        </p>
+
+        <p>
+            <a href="javascript:doBack()">Back</a>
+            &nbsp;&nbsp;&nbsp;&nbsp;
+            <a href="javascript:doNext()">Next</a>
+        </p>
+    </div>
+</body>
+
+</html>
